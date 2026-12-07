@@ -63,14 +63,14 @@ nettoie et fusionne les configurations.
 
    Ce script va :
    * Télécharger les fichiers `admin.conf` depuis les masters via SSH.
-   * Renommer les contextes en `paris` et `newyork` pour éviter les conflits.
+   * Renommer les contextes en `paris` et `amsterdam` pour éviter les conflits.
    * Les fusionner dans votre `~/.kube/config` local.
 
 2. Vérifiez l'accès :
 
    ```bash
    kubectl get nodes --context paris
-   kubectl get nodes --context newyork
+   kubectl get nodes --context amsterdam
    ```
 
 ## 6. Configuration DNS Local (Optionnel)

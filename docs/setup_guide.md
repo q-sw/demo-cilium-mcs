@@ -63,14 +63,14 @@ configurations.
 
    This script will:
    * Download `admin.conf` files from masters via SSH.
-   * Rename contexts to `paris` and `newyork` to avoid conflicts.
+   * Rename contexts to `paris` and `amsterdam` to avoid conflicts.
    * Merge them into your current local `~/.kube/config`.
 
 2. Verify access:
 
    ```bash
    kubectl get nodes --context paris
-   kubectl get nodes --context newyork
+   kubectl get nodes --context amsterdam
    ```
 
 ## 6. Local DNS Setup (Optional)
