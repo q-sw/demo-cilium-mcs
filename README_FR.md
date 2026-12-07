@@ -17,7 +17,7 @@ Il implémente l'**API MCS (Multi-Cluster Services)** pour la découverte global
   * `gke-standard` (Clusters GKE managés)
   * `gke-autopilot` (Clusters GKE Autopilot)
 * **Réseau** :
-  * 2 VPCs (Paris & New York) connectés via **VPC Peering**.
+  * 2 VPCs (Paris & Amsterdam) connectés via **VPC Peering**.
   * **CNI** : Cilium (avec Cluster Mesh activé et MCS API).
 * **GitOps** : FluxCD gérant les composants d'infrastructure et les applications.
 
@@ -75,13 +75,13 @@ Avant que FluxCD ne prenne le relais, nous initialisons Cilium sur les deux clus
 ```bash
 # Initialiser Cilium à Paris
 helm upgrade --install kube-system-cilium cilium/cilium \
-    --version 1.17.0 --namespace kube-system --kube-context paris \
+    --version 1.19.1 --namespace kube-system --kube-context paris \
     -f init/cilium/values-paris.yaml
 
-# Initialiser Cilium à New York
+# Initialiser Cilium à Amsterdam
 helm upgrade --install kube-system-cilium cilium/cilium \
-    --version 1.17.0 --namespace kube-system --kube-context newyork \
-    -f init/cilium/values-newyork.yaml
+    --version 1.19.1 --namespace kube-system --kube-context amsterdam \
+    -f init/cilium/values-amsterdam.yaml
 ```
 
 ### 5. Bootstrap FluxCD
@@ -94,10 +94,10 @@ flux bootstrap git --url=ssh://git@github.com/${GITHUB_USERNAME}/${REPO_NAME}.gi
     --branch=main --path=flux/clusters/paris --private-key-file ${KEY_PATH} \
     --context paris
 
-# New York
+# Amsterdam
 flux bootstrap git --url=ssh://git@github.com/${GITHUB_USERNAME}/${REPO_NAME}.git \
-    --branch=main --path=flux/clusters/newyork --private-key-file ${KEY_PATH} \
-    --context newyork
+    --branch=main --path=flux/clusters/amsterdam --private-key-file ${KEY_PATH} \
+    --context amsterdam
 ```
 
 ## Vérification et Tests
@@ -127,14 +127,14 @@ flux bootstrap git --url=ssh://git@github.com/${GITHUB_USERNAME}/${REPO_NAME}.gi
 
 ### Vérifier les Network Policies avec Hubble
 
-Observez le trafic bloqué par la politique `deny-ingress-from-newyork` :
+Observez le trafic bloqué par la politique `deny-ingress-from-amsterdam` :
 
 ```bash
 # Terminal 1 : Surveiller Hubble
 hubble observe --label app=demo-app --verdict DROPPED --type policy-verdict
 
-# Terminal 2 : Tenter un accès depuis New York
-kubectl --context newyork exec deploy/toolbox -- curl --connect-timeout 2 -s demo-app.default.svc.clusterset.local/api
+# Terminal 2 : Tenter un accès depuis Amsterdam
+kubectl --context amsterdam exec deploy/toolbox -- curl --connect-timeout 2 -s demo-app.default.svc.clusterset.local/api
 ```
 
 ## Documentation

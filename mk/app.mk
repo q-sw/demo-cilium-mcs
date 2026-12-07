@@ -12,10 +12,10 @@ app-deploy-global: ## Deploy app with Global Service (Annotation)
 		--set clusterName=paris \
 		-f ./app/chart/values-global-service.yaml
 	helm upgrade --install demo-app ./app/chart \
-		--kube-context newyork \
+		--kube-context amsterdam \
 		--set image.repository=$(shell echo $(IMAGE_NAME) | cut -d: -f1) \
 		--set image.tag=$(shell echo $(IMAGE_NAME) | cut -d: -f2) \
-		--set clusterName=newyork \
+		--set clusterName=amsterdam \
 		-f ./app/chart/values-global-service.yaml
 
 app-deploy-mcs: ## Deploy app with MCS API (ServiceExport)
@@ -26,8 +26,8 @@ app-deploy-mcs: ## Deploy app with MCS API (ServiceExport)
 		--set clusterName=paris \
 		-f ./app/chart/values-mcs.yaml
 	helm upgrade --install demo-app ./app/chart \
-		--kube-context newyork \
+		--kube-context amsterdam \
 		--set image.repository=$(shell echo $(IMAGE_NAME) | cut -d: -f1) \
 		--set image.tag=$(shell echo $(IMAGE_NAME) | cut -d: -f2) \
-		--set clusterName=newyork \
+		--set clusterName=amsterdam \
 		-f ./app/chart/values-mcs.yaml
