@@ -3,7 +3,7 @@ include mk/infra.mk
 include mk/k8s.mk
 include mk/app.mk
 
-.PHONY: help default setup-all infra-init infra-create infra-destroy infra-stop infra-start k8s-install kubeconfig cilium-install certs-generate dns-local gateway-patch gateway-api-install app-build app-deploy-global app-deploy-mcs
+.PHONY: help default setup-all infra-init infra-create infra-destroy infra-stop infra-start ansible-deps k8s-install kubeconfig cilium-install certs-generate dns-local gateway-patch gateway-api-install app-build app-deploy-global app-deploy-mcs
 
 help: ## Show this help
 	@printf "Available targets:\n"
